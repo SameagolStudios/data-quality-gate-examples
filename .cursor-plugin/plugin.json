@@ -4,7 +4,7 @@
   "description": "Proven whole-file preflight for CRM imports, with continue, block and warning decisions. Repeatable demo catches a duplicate at row 12,002.",
   "author": {
     "name": "Content Sweep LLC",
-    "email": "founder@contentsweep.ai"
+    "email": "founder@sameagolstudios.com"
   },
   "homepage": "https://mcp.contentsweep.ai/quality",
   "repository": "https://github.com/founder-sweep/data-quality-gate-examples",
