@@ -9,7 +9,7 @@ Original flat CSV/JSONL, approved rules, 10 MiB, 50,000 records, 100 fields. No 
 
 The CRM demo catches a duplicate at record 12,002, shows continue, block and warning, preserves the original bytes, and verifies retry accounting.
 
-[Set up the handoff](https://mcp.contentsweep.ai/quality/integrate#workflow-handoff) · [Runnable workflow](https://github.com/founder-sweep/data-quality-gate-examples/tree/main/worker-preflight) · [Recorded output](https://mcp.contentsweep.ai/quality/demos/crm-preflight/expected.json) · [Synthetic demo](https://mcp.contentsweep.ai/quality/demos/crm-preflight)
+[Set up the handoff](https://mcp.contentsweep.ai/quality/integrate#workflow-handoff) · [Runnable workflow](https://github.com/SameagolStudios/data-quality-gate-examples/tree/main/worker-preflight) · [Recorded output](https://mcp.contentsweep.ai/quality/demos/crm-preflight/expected.json) · [Synthetic demo](https://mcp.contentsweep.ai/quality/demos/crm-preflight)
 <!-- contentsweep-proven-capability:end -->
 
 
@@ -54,7 +54,7 @@ For a quick result without n8n, open the [blocked case](https://mcp.contentsweep
 
 Validate every row against an approved contract and block duplicate lead IDs before a CRM write. Call this from a parent workflow to receive a verdict and failed record references. Only the continue outcome returns checked CSV for the destination.
 
-[Download the importable n8n JSON](https://raw.githubusercontent.com/founder-sweep/data-quality-gate-examples/main/worker-preflight/crm-csv-preflight-worker.n8n.json) · [Sub-workflow setup guide](worker-preflight/README.md)
+[Download the importable n8n JSON](https://raw.githubusercontent.com/SameagolStudios/data-quality-gate-examples/main/worker-preflight/crm-csv-preflight-worker.n8n.json) · [Sub-workflow setup guide](worker-preflight/README.md)
 
 ## n8n setup
 
@@ -84,7 +84,7 @@ The destination receives downloaded original file bytes. Validation report JSON 
 
 Use [the creator submission packet](N8N_SUBMISSION.md) after shared creator eligibility and the existing first-template queue are verified. Do not overwrite supplier-feed examples or publish private prospect packets, customer files, API keys or raw n8n execution logs.
 
-`scripts/publish-quality-examples.py` prepares a separate allowlisted payload for `founder-sweep/data-quality-gate-examples` without network mutation. `--publish` requires exact owner-reviewed repository/payload/source hashes and matching deployed HTTPS runtime proof; customer/private/unmanaged material is rejected. It checks remote HEAD even after an uncertain push. `scripts/publish-quality-registry.py` has a separate exact descriptor/namespace/HTTPS qualification gate. Historical local qualification did not publish these assets; the repository and Registry listing were subsequently published. Changed material needs new exact review and matching release proof.
+`scripts/publish-quality-examples.py` prepares a separate allowlisted payload for `SameagolStudios/data-quality-gate-examples` without network mutation. `--publish` requires exact owner-reviewed repository/payload/source hashes and matching deployed HTTPS runtime proof; customer/private/unmanaged material is rejected. It checks remote HEAD even after an uncertain push. `scripts/publish-quality-registry.py` has a separate exact descriptor/namespace/HTTPS qualification gate. Historical local qualification did not publish these assets; the repository and Registry listing were subsequently published. Changed material needs new exact review and matching release proof.
 
 ## Tutorial series
 
@@ -96,13 +96,13 @@ Start with lead CSV preflight, a duplicate at record 12,002, and warning review.
 Install this skill in the intended project, then choose the coding agents you use:
 
 ```sh
-npx skills add founder-sweep/data-quality-gate-examples --skill quality-preflight
+npx skills add SameagolStudios/data-quality-gate-examples --skill quality-preflight
 ```
 
 For Claude Code, add the ContentSweep marketplace and install this product:
 
 ```sh
-claude plugin marketplace add founder-sweep/contentsweep-supplier-feed-examples
+claude plugin marketplace add SameagolStudios/contentsweep-supplier-feed-examples
 claude plugin install contentsweep-quality@contentsweep
 ```
 
