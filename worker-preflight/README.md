@@ -22,6 +22,6 @@ This recipe accepts one flat CSV per call and uses an approved contract without 
 
 ## Public release
 
-[GitHub setup guide](https://github.com/founder-sweep/data-quality-gate-examples/tree/main/worker-preflight) · [Download the workflow JSON](https://raw.githubusercontent.com/founder-sweep/data-quality-gate-examples/main/worker-preflight/crm-csv-preflight-worker.n8n.json)
+[GitHub setup guide](https://github.com/SameagolStudios/data-quality-gate-examples/tree/main/worker-preflight) · [Download the workflow JSON](https://raw.githubusercontent.com/SameagolStudios/data-quality-gate-examples/main/worker-preflight/crm-csv-preflight-worker.n8n.json)
 
 The [hosted release record](https://mcp.contentsweep.ai/quality/demos/crm-preflight/expected.json) verifies the published JSON against the hosted Quality Gate MCP. It records duplicate, warning, clean and same-job retry cases on n8n 2.42.5.
