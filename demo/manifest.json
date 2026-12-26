@@ -18,7 +18,7 @@
     "endpoint": "https://mcp.contentsweep.ai/v1/quality/mcp/"
   },
   "skill": "quality-preflight",
-  "repository": "https://github.com/founder-sweep/data-quality-gate-examples",
+  "repository": "https://github.com/SameagolStudios/data-quality-gate-examples",
   "pricing": "Five trials per verified organization; $20 plus applicable tax/100 checks, with no subscription.",
   "scope": "Original flat CSV/JSONL, approved rules, 10 MiB, 50,000 records, 100 fields. No mapping or repair; preserve original bytes.",
   "cases": [
