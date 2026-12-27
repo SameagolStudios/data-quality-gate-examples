@@ -1,5 +1,7 @@
 # Check lead CSV files before your agent writes to a CRM
 
+[Sameagol Studios](https://sameagolstudios.com/quality) · [Setup guide](https://sameagolstudios.com/quality/docs) · [Sample run](https://sameagolstudios.com/quality/demo)
+
 <!-- contentsweep-proven-capability:begin -->
 > Put a documented stop/go decision before every n8n CRM import.
 
@@ -99,10 +101,10 @@ Install this skill in the intended project, then choose the coding agents you us
 npx skills add SameagolStudios/data-quality-gate-examples --skill quality-preflight
 ```
 
-For Claude Code, add the ContentSweep marketplace and install this product:
+For Claude Code, add the Sameagol Studios marketplace and install this product:
 
 ```sh
-claude plugin marketplace add SameagolStudios/contentsweep-supplier-feed-examples
+claude plugin marketplace add SameagolStudios/supplier-feed-examples
 claude plugin install contentsweep-quality@contentsweep
 ```
 
