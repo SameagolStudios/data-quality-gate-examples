@@ -3,10 +3,10 @@
   "version": "1.0.0",
   "description": "Proven whole-file preflight for CRM imports, with continue, block and warning decisions. Repeatable demo catches a duplicate at row 12,002.",
   "author": {
-    "name": "Content Sweep LLC",
+    "name": "Sameagol Studios",
     "email": "founder@sameagolstudios.com"
   },
-  "homepage": "https://mcp.contentsweep.ai/quality",
+  "homepage": "https://sameagolstudios.com/quality",
   "repository": "https://github.com/SameagolStudios/data-quality-gate-examples",
   "license": "Apache-2.0",
   "logo": "assets/contentsweep.svg",
