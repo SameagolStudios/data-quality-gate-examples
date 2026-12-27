@@ -34,9 +34,9 @@
     "agent.css": "9d19b21c1d1894c8bc2d5a8b9e9b7fa4f0c7f159466a1c4709e5e7d4dd44788e",
     "claude.mcp.json": "e5fe143ef041082c84c9dabe667c53ca6c7a7e91d8ecaf789de6f21abb4edfa7",
     "codex.toml": "526996f841888915d30fe8a84671d56fc3531db95771e341c437b1d7ce0505ce",
-    "AGENT_SETUP.md": "51fe54c037bc04c83575831c6c49dbc0859767e88081f16f18a4b10e030d2bee",
+    "AGENT_SETUP.md": "e88c8e5ed874a717ff733421e419acac443db9a46a67002abad9fbefa8991abe",
     "TOOL_REFERENCE.md": "50023aae2e28cd69d3bd98f36afa79fd627749ee9e6825fcccf5ae42fdf98947",
-    "SKILL.md": "10d989c0f022c60ae389398acde8b0d2dc59797d7ed78eb6a5802d0dfd97f65c",
+    "SKILL.md": "582b705c8f725172b92ce22cd7d2ad39eee58ba3079ec204c06edec4f795d4c6",
     "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
   },
   "demo": {
@@ -65,14 +65,14 @@
     "source_base_commit": "43721a2c256acc92b9dc91adaaf4288f8c1cc5ed",
     "files": {
       "AGENT_PROMPT.md": "2a9983898466b51765bd7a1ab45d611f6c1b716394a16f4bfd4ec344a9270910",
-      "README.md": "867bb79152065b24e5e4c2898854359f6f56c8f232390fc224d110758e433479",
+      "README.md": "35c788f437077fea69a10ba6ba4fdc5c314ff5c4ee253e1ae154c15ed7e57017",
       "agent-evidence.json": "7b48e803edf82767e7c45f1811d328c3196f544b20564c8fff659fc3e514bf6b",
       "expected.json": "e9d07f2dfbd5659cc10292ace2f6601485d989db9615f45fd6c34dc2474750fe",
       "fixtures/block.csv": "be63ee34988d1f1f5b8b7ec0907bcfae2743d0996348f92b36c3339a7f899c71",
       "fixtures/continue.csv": "ba8b67ea8c2d2b2e69cddea97304898fa8f10f07ee9c35a3702a3ebabbf7048f",
       "fixtures/contract.json": "bacd6267c7c45371c0005ea9484b8db4e6ffddd15a3b78e203458bcd00f36ee5",
       "fixtures/warning.csv": "b9930a0febbfa46e6a2160322143332f2a4c1704e8a1a9946f6a07b4d414cae5",
-      "manifest.json": "4590006aec6de5bf29987be9842622b2e008f3a19dfadc05532b1abad0bf6ef0",
+      "manifest.json": "d084e27b3ea86f3d4d34338c4a8755e89aac08c57d242b2d7e32c14cc48e3816",
       "recorded/continue-original.csv": "ba8b67ea8c2d2b2e69cddea97304898fa8f10f07ee9c35a3702a3ebabbf7048f",
       "recorded/destination-preview.json": "37878d828b6f290f819ce4c65d480477bc12de9d1e4ee035593166bfe4693a00",
       "run.py": "2376130d1534c3a3122eac183c1e01ec9da050de9ac6045b9d4c790bde572aae",
