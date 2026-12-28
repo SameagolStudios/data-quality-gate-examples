@@ -1,6 +1,8 @@
 # Check lead CSV files before your agent writes to a CRM
 
-[Sameagol Studios](https://sameagolstudios.com/quality) · [Setup guide](https://sameagolstudios.com/quality/docs) · [Sample run](https://sameagolstudios.com/quality/demo)
+[Sameagol Studios](https://sameagolstudios.com/quality) · [Setup guide](https://sameagolstudios.com/quality/docs) · [Sample run](https://sameagolstudios.com/quality/demo) · [Synthetic sample ZIP](https://mcp.sameagolstudios.com/quality/demo/demo.zip)
+
+The Studio sample uses synthetic data and needs no account. Studio signup is private. The hosted instructions below apply to existing organizations. Keep credentials on the service that issued them.
 
 <!-- contentsweep-proven-capability:begin -->
 > Put a documented stop/go decision before every n8n CRM import.
@@ -11,21 +13,21 @@ Original flat CSV/JSONL, approved rules, 10 MiB, 50,000 records, 100 fields. No 
 
 The CRM demo catches a duplicate at record 12,002, shows continue, block and warning, preserves the original bytes, and verifies retry accounting.
 
-[Set up the handoff](https://mcp.contentsweep.ai/quality/integrate#workflow-handoff) · [Runnable workflow](https://github.com/SameagolStudios/data-quality-gate-examples/tree/main/worker-preflight) · [Recorded output](https://mcp.contentsweep.ai/quality/demos/crm-preflight/expected.json) · [Synthetic demo](https://mcp.contentsweep.ai/quality/demos/crm-preflight)
+[Setup guide](https://sameagolstudios.com/quality/docs) · [Workflow example](worker-preflight/) · [Recorded output](demo/expected.json)
 <!-- contentsweep-proven-capability:end -->
 
 
 <!-- agent-current-status:start -->
-## Current status — November 1, 2026
+## Release notes — November 1, 2026
 
 Hosted Quality engine quality-1.0.0; active MCP Registry descriptor 1.0.1. Five trials once per verified organization, then $20 plus applicable tax for 100 checks. Separate organization key required. The credential-free sample is public. [Status of n8n submission #23140](N8N_SUBMISSION.md)
 
-[Agent setup](https://mcp.contentsweep.ai/quality/integrate) · [Product skill](https://mcp.contentsweep.ai/quality/SKILL.md) · [Task-to-tool reference](https://mcp.contentsweep.ai/quality/agent-assets/TOOL_REFERENCE.md). Skills support Codex and Claude Code and grant no upload, business-meaning approval, spending or destination-write permission. Historical test notes below retain their original scope; synthetic/internal qualification is not paid adoption.
+[Agent setup](skills/contentsweep-quality/AGENT_SETUP.md) · [Product skill](skills/contentsweep-quality/SKILL.md) · [Task-to-tool reference](skills/contentsweep-quality/TOOL_REFERENCE.md). Skills support Codex and Claude Code and grant no upload, business-meaning approval, spending or destination-write permission. The historical tests used synthetic examples.
 <!-- agent-current-status:end -->
 
 **Data Quality Gate** checks every row of an original lead, order or inventory CSV/JSONL against explicit contracts you review and approve. The workflow proceeds only on `continue`, then downloads and verifies the exact checked original before a destination write.
 
-[Try five checks free](https://mcp.contentsweep.ai/account/sign-in?product=data-quality-gate&source=github&channel=repository&asset=readme&campaign=quality-lead-preflight-60d) · [Integration guide](https://mcp.contentsweep.ai/quality/integrate?source=github&channel=repository&asset=readme&campaign=quality-lead-preflight-60d) · [Reproducible lead guides](https://mcp.contentsweep.ai/quality/guides?source=github&channel=repository&asset=readme&campaign=quality-lead-preflight-60d)
+[Review the sample results](https://sameagolstudios.com/quality/demo) · [Integration guide](https://sameagolstudios.com/quality/docs) · [Lead preflight example](worker-preflight/)
 
 Five trial checks once per verified organization, then **100 prepaid checks for $20 plus applicable tax**. No quality subscription, automatic overages or replenishment. A supported completed block or warning uses one check. Unsupported or incomplete evaluations and platform failures do not; duplicate retries reuse the original job.
 
@@ -46,7 +48,7 @@ python client.py --resume --authorize-check
 
 The retry file contains no API key but is private; keep it and customer outputs out of version control. `--contract-id` reuses an existing approved contract; `--baseline-id` supplies its reviewed reference. Exit 0 returns the exact checked original; exit 2 stops for constraint/quote review; exit 5 stops for failed/unfinished evaluation. A timeout never authorizes writing. Delete local customer outputs according to your policy.
 
-## Run the credential-free sample
+## Run the original credential-free sample
 
 Import the [sample starter](https://mcp.contentsweep.ai/quality/demos/crm-preflight/crm-preflight-sample.n8n.json) in n8n and select **Execute Workflow**. The two calls use bundled public fixtures and send only their case names. The blocked case identifies duplicate record 12,002. The passing case recomputes the SHA-256 of the checked CSV before putting it in the dummy destination node output. The sample uses no account or credits.
 
@@ -82,7 +84,7 @@ The destination receives downloaded original file bytes. Validation report JSON 
 
 ## Discovery and publishing
 
-`server.json` describes the active Registry listing `ai.contentsweep/data-quality-gate` version 1.0.0 at `/v1/quality/mcp/`, with a required secret organization key. `capabilities.json`, `llms.txt` and `ard.json` describe bounded implemented capabilities. Registry publication requires actual qualified HTTPS API/worker/MCP and n8n evidence matching the installed source fingerprint, exact descriptor review and owned DNS authentication. The existing active listing was read back on November 1, 2026; changed future descriptors still require reviewed qualification.
+`server.json` uses the transferred repository address for Registry listing `ai.contentsweep/data-quality-gate` version 1.0.1 at `/v1/quality/mcp/`, with a required secret organization key. `capabilities.json`, `llms.txt` and `ard.json` describe bounded implemented capabilities. Registry publication requires actual qualified HTTPS API/worker/MCP and n8n evidence matching the installed source fingerprint, exact descriptor review and owned DNS authentication. The existing active listing was read back on November 1, 2026; changed future descriptors still require reviewed qualification.
 
 Use [the creator submission packet](N8N_SUBMISSION.md) after shared creator eligibility and the existing first-template queue are verified. Do not overwrite supplier-feed examples or publish private prospect packets, customer files, API keys or raw n8n execution logs.
 
@@ -124,7 +126,7 @@ Follow [client installation and recovery](CLIENTS.md). Native configuration exam
 
 Catch a duplicate at row 12,002 before a CRM write.
 
-[Public walkthrough](https://mcp.contentsweep.ai/quality/demos/crm-preflight) · [Runnable package](demo/README.md) · [Native agent evidence](demo/agent-evidence.json)
+[Sample walkthrough](https://sameagolstudios.com/quality/demo) · [Runnable package](demo/README.md) · [Native agent evidence](demo/agent-evidence.json)
 
 Owned synthetic input, actual recorded output, expected stop cases, checksums, installation and pricing. The page reports native agent verification separately from deterministic MCP checks. Live hosted execution uses your own private credentials and explicit evaluation allowance.
 <!-- contentsweep-product-demo:end -->

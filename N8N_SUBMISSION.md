@@ -1,8 +1,8 @@
 # Quality creator submission packet
 
-The existing CRM worker submission is **#23140**. Its public URL returned 404 on December 10, 2026, and the Creator Hub required sign-in for a current review status. The public GitHub worker and credential-free sample are available through the [preflight guide](worker-preflight/). Use the existing submission for marketplace follow-up.
+The lead preflight template uses submission **#23140**. The [CRM worker and credential-free sample](worker-preflight/) are separate examples. Use the existing submission for marketplace follow-up.
 
-Current primary guidance: [n8n creator help](https://support.n8n.io/article/becoming-an-n8n-template-creator-and-getting-help). Eligibility and review state can change; recheck the signed-in connected Opera portal before submission.
+Check the [n8n creator guidance](https://support.n8n.io/article/becoming-an-n8n-template-creator-and-getting-help) and verify eligibility and review status in the creator portal before submission.
 
 ## Historical preparation packet
 
@@ -27,12 +27,10 @@ External accounts: verified quality organization, n8n instance, CRM/database des
 - Record intended source fingerprint, actual pinned n8n runtime, local Compose run and deployed HTTPS runs. Test all default stopping paths and exact destination bytes; include timeout/unexpected-state/download fault injection explicitly.
 - Review exact new product claims and template text. Confirm deployed feature/offer state and live billing status accurately.
 - Verify creator eligibility and sequential shared queue state. Preserve the supplier template's existing submission identity.
-- Submit through the connected signed-in Opera session only when these gates pass. Record submission ID/time/review outcome; no acceptance/adoption claims from a form completion alone.
+- Update the existing entry after checking the creator account, workflow and listing. Record the submission ID and review result.
 
 ## Campaign attribution and contact
 
-Use the existing verified ContentSweep creator account and its @contentsweep.ai address/alias. Recheck its current eligibility and the single-template review queue before submitting; do not create a duplicate account.
+Use the existing Sameagol Studios creator profile. Confirm ownership and review the feedback on submission 23140 before resubmitting. Do not create a duplicate entry.
 
-Trial link: https://mcp.contentsweep.ai/account/sign-in?product=data-quality-gate&source=n8n&channel=template-library&asset=lead-preflight&campaign=quality-lead-preflight-60d
-
-Supporting integration: https://mcp.contentsweep.ai/quality/integrate?source=n8n&channel=template-library&asset=lead-preflight&campaign=quality-lead-preflight-60d
+[Studio sample](https://sameagolstudios.com/quality/demo) · [Integration guide](https://sameagolstudios.com/quality/docs)

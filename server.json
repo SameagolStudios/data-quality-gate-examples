@@ -6,7 +6,7 @@
   "version": "1.0.1",
   "websiteUrl": "https://mcp.contentsweep.ai/quality?source=mcp-registry&channel=mcp&asset=data-quality-gate&campaign=quality-lead-preflight-60d",
   "repository": {
-    "url": "https://github.com/founder-sweep/data-quality-gate-examples",
+    "url": "https://github.com/SameagolStudios/data-quality-gate-examples",
     "source": "github"
   },
   "remotes": [
