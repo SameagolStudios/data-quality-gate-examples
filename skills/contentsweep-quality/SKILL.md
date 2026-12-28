@@ -33,7 +33,7 @@ Use the repository-owned leads.csv and leads.contract.json. Compare the passing 
 
 ## Optional account and funding workflow
 
-Open https://mcp.contentsweep.ai/account/sign-in?product=data-quality-gate&source=agent-skill&channel=skills&asset=contentsweep-quality&campaign=agent-growth-v1. The operator verifies email and creates an organization API key. Load QUALITY_API_KEY privately; never put a key in a URL, transcript or source control.
+Studio signup is private. For an existing organization, use its authorized key only on its original host. Load QUALITY_API_KEY privately; never put a key in a URL, transcript or source control.
 
 Configure Streamable HTTP MCP at https://mcp.contentsweep.ai/v1/quality/mcp/ with X-API-Key. Initialization and tools/list also require the key; anonymous 401 means authentication is required. There is no OAuth or machine-payment flow.
 
@@ -45,7 +45,7 @@ Five trial checks once per verified organization. Thereafter $20 plus applicable
 
 A blocked result with the offending record, plus a passing result with the checked-original SHA-256 verified before downstream delivery.
 
-[Example inputs, setup and recorded output](https://mcp.contentsweep.ai/quality/integrate#workflow-handoff).
+[Setup guide](https://sameagolstudios.com/quality/docs) · [Sample inputs and results](https://sameagolstudios.com/quality/demo) · [Synthetic ZIP](https://mcp.sameagolstudios.com/quality/demo/demo.zip)
 
 [Download the credential-free n8n sample](https://mcp.contentsweep.ai/quality/demos/crm-preflight/crm-preflight-sample.n8n.json) · [Run the blocked sample](https://mcp.contentsweep.ai/quality/demos/crm-preflight/sample/blocked) · [Run the clean sample](https://mcp.contentsweep.ai/quality/demos/crm-preflight/sample/clean)
 
