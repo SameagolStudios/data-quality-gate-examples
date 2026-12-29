@@ -33,6 +33,35 @@ Five trial checks once per verified organization, then **100 prepaid checks for 
 
 The fixtures here are synthetic, generated and checked by the maintained engine. No customer files, credentials or private execution logs belong in this repository. Internal qualification and synthetic examples do not establish independent customer adoption, customer ROI or comparative superiority. Qualification evidence is bound to the intended installed source before publication.
 
+## How do I stop an n8n CRM import when an email repeats?
+
+Check the whole file before the first CRM write. Two different lead IDs can share an email. The sample contract requires an email but checks **lead IDs** for uniqueness. A passing ID check alone cannot rule out duplicate emails.
+
+[Download the synthetic sample ZIP](https://mcp.sameagolstudios.com/quality/demo/demo.zip) and extract it. From the folder containing `fixtures`, run this Python 3 example. It reads one bundled CSV locally. It needs no account and makes no network requests.
+
+```python
+import csv
+
+first = {"lead_id": {}, "email": {}}
+repeats = {}
+with open("fixtures/block.csv", encoding="utf-8", newline="") as source:
+    for record, row in enumerate(csv.DictReader(source), start=1):
+        for field, seen in first.items():
+            value = row[field]
+            previous = seen.setdefault(value, record)
+            if previous != record:
+                repeats.setdefault(field, (previous, record))
+
+for field, pair in repeats.items():
+    print(f"{field} repeats at record {pair[1]} (first seen at {pair[0]})")
+```
+
+The first duplicate email appears at **record 2**. The first duplicate lead ID appears at **record 12,002**. Both repeat values from record 1. The header does not count. The email result is from the local comparison. The [recorded gate result](demo/expected.json) blocks the repeated ID.
+
+For a real import, decide whether a shared inbox is valid and whether case or spaces matter. The snippet compares exact strings within one file and never queries your CRM. If repeated emails must stop the batch, review and approve a blocking uniqueness rule for the email column before checking the file. Test with different IDs and one repeated email.
+
+In [the n8n workflow](worker-preflight/README.md), keep all CRM writes after the decision. Proceed only on `continue` with the checked original verified. Route warnings, blocks and incomplete checks to review. Dropping duplicate rows would still import the other records.
+
 ## Reference client
 
 From this examples repository, use Python 3.12 or later and the standard-library client:
