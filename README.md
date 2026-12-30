@@ -62,6 +62,28 @@ For a real import, decide whether a shared inbox is valid and whether case or sp
 
 In [the n8n workflow](worker-preflight/README.md), keep all CRM writes after the decision. Proceed only on `continue` with the checked original verified. Route warnings, blocks and incomplete checks to review. Dropping duplicate rows would still import the other records.
 
+## Should a CSV warning stop an n8n import?
+
+In the sample workflow, yes. The workflow only previews a destination write for a clean `continue` result. A warning can describe a valid file that still needs a business decision.
+
+Download [the synthetic CRM sample](https://sameagolstudios.com/quality/demo) and run this Python 3 check beside `expected.json`. It reads the recorded decisions without contacting a CRM.
+
+```python
+import json
+from pathlib import Path
+cases = json.loads(Path("expected.json").read_text())["result"]["cases"]
+for case in cases:
+    report = case["report"]
+    refs = [(f["rule_id"], f["row_references"]) for f in report["findings"]]
+    print(case["case"], report["verdict"], refs, case["local_destination_preview"])
+```
+
+- **Warning** · Record 3 in `fixtures/warning.csv` says `unknown`. The `lead-status` rule accepts `new` or `qualified`. Expect `continue_with_warnings` and no destination preview.
+- **Block** · The same contract flags `unique-id` at record 12002 in `block.csv`. This needs an identity check. Changing a status cannot resolve it.
+- **Clean control** · The two records in `continue.csv` produce `continue` and a preview.
+
+For a controlled repair, suppose the source owner confirms that record 3 is new. In a copy of the warning fixture, changing that one value to `new` and checking the revised file produces `continue`. Never guess a lead’s status to clear a warning. Verify the exact bytes that passed before any downstream write.
+
 ## Reference client
 
 From this examples repository, use Python 3.12 or later and the standard-library client:
