@@ -181,3 +181,31 @@ Catch a duplicate at row 12,002 before a CRM write.
 
 Owned synthetic input, actual recorded output, expected stop cases, checksums, installation and pricing. The page reports native agent verification separately from deterministic MCP checks. Live hosted execution uses your own private credentials and explicit evaluation allowance.
 <!-- contentsweep-product-demo:end -->
+
+## Why is a missing email different from a space in a CSV?
+
+A blank cell and a cell containing one space can look alike in a spreadsheet. The [synthetic CRM contract](https://sameagolstudios.com/quality/demo) treats the empty string as null but leaves whitespace-only strings as text. The required-email rule checks nulls. That difference matters if the destination cannot use whitespace as an email.
+
+Keep the original export intact. Run this in the extracted demo to create two alternatives in memory and inspect the policy switches.
+
+```python
+import csv
+import io
+import json
+from pathlib import Path
+
+folder = Path("fixtures")
+policy = json.loads((folder / "contract.json").read_text())
+row = next(csv.DictReader(io.StringIO((folder / "continue.csv").read_text())))
+for value in ("", " "):
+    changed = dict(row, email=value)
+    is_null = (
+        (not value and policy["nulls"]["empty_string"])
+        or (bool(value) and not value.strip() and policy["nulls"]["whitespace_string"])
+    )
+    print(changed["lead_id"], repr(changed["email"]), is_null)
+```
+
+Expect `001 '' True` and `001 ' ' False`. In the actual evaluator the empty value blocks on `required-email`; one space passes that fixture. Set `whitespace_string` to `true` in a reviewed copy of the contract if blanks must include whitespace, then retest both inputs. That still leaves email syntax or deliverability as a separate requirement. Keep the CRM write behind the approved decision.
+
+[Try the contract and the clean control](https://sameagolstudios.com/quality/demo).
