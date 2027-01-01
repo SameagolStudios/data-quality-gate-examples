@@ -209,3 +209,29 @@ for value in ("", " "):
 Expect `001 '' True` and `001 ' ' False`. In the actual evaluator the empty value blocks on `required-email`; one space passes that fixture. Set `whitespace_string` to `true` in a reviewed copy of the contract if blanks must include whitespace, then retest both inputs. That still leaves email syntax or deliverability as a separate requirement. Keep the CRM write behind the approved decision.
 
 [Try the contract and the clean control](https://sameagolstudios.com/quality/demo).
+
+## Should a header-only CSV count as a successful daily CRM export?
+
+A file can have the right columns and still supply zero records. If a daily export normally has entries, an empty delivery deserves a different decision from a clean import. The [synthetic CRM preflight contract](https://sameagolstudios.com/quality/demo) has a minimum of one data record.
+
+From the extracted sample, compare the saved clean CSV and a header-only copy in memory.
+
+```python
+import csv
+import io
+import json
+from pathlib import Path
+
+folder = Path("fixtures")
+contract = json.loads((folder / "contract.json").read_text())
+rule = next(rule for rule in contract["rules"] if rule["id"] == "nonempty-file")
+original = (folder / "continue.csv").read_text()
+header_only = original.splitlines()[0] + "\n"
+for name, text in (("clean", original), ("header-only", header_only)):
+    count = sum(1 for row in csv.DictReader(io.StringIO(text)))
+    print(name, count, rule["min"], count >= rule["min"])
+```
+
+Expect `clean 2 1 True` and `header-only 0 1 False`. The actual contract passes the clean control and blocks the header-only copy. Ask the export owner whether an empty day is valid. If it is, record the no-op separately from a missing or failed export; a reviewed contract should express the difference. Keep any CRM write behind the final decision.
+
+[Try the sample CSV and contract](https://sameagolstudios.com/quality/demo).
