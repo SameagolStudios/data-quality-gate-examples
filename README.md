@@ -235,3 +235,23 @@ for name, text in (("clean", original), ("header-only", header_only)):
 Expect `clean 2 1 True` and `header-only 0 1 False`. The actual contract passes the clean control and blocks the header-only copy. Ask the export owner whether an empty day is valid. If it is, record the no-op separately from a missing or failed export; a reviewed contract should express the difference. Keep any CRM write behind the final decision.
 
 [Try the sample CSV and contract](https://sameagolstudios.com/quality/demo).
+
+## How do you find the duplicate identified as record 12,002?
+
+A validation report points to a data record in the CSV that was checked. Sorting the file before inspecting the finding can change what is at that position. Use the original bytes and retain the lead ID when asking the source owner to review the duplicate.
+
+From the extracted [CRM preflight sample](https://sameagolstudios.com/quality/demo), run this Python 3 check on the original synthetic file.
+
+```python
+import csv
+from pathlib import Path
+
+with Path("fixtures", "block.csv").open(newline="") as data:
+    for position, row in enumerate(csv.DictReader(data), start=1):
+        if position in (1, 12002):
+            print(position, row["lead_id"])
+```
+
+Expect `1 0` and `12002 0`. The sample contract reports the later record under `unique-id` and blocks the import. The numbering excludes the header. Use a CSV reader for the lookup so a line break inside a quoted field stays in the same record. Have the source owner decide which row should survive or whether the export has the wrong identifier. Recheck the exact revised file before a CRM write.
+
+[Download the duplicate example and contract](https://sameagolstudios.com/quality/demo).
